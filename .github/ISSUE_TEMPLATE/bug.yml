@@ -1,0 +1,22 @@
+name: 问题反馈
+description: 请使用脱敏的最小复现。安全问题请走私密渠道。
+title: "[Bug] "
+body:
+  - type: input
+    id: revision
+    attributes:
+      label: 发行版本和引擎 revision
+      description: 仅填写版本号与提交号，不要粘贴本机路径。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 操作系统、架构和编程助手
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最小复现、预期行为和实际结果
+      description: 使用虚构示例。请删除凭据、账号、业务数据、会话和仓库路径。
+    validations:
+      required: true

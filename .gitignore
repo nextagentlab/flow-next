@@ -1,0 +1,20 @@
+# Only public documentation belongs in this repository.
+/*
+!/.gitignore
+!/README.md
+!/CHANGELOG.md
+!/SECURITY.md
+!/LICENSE.txt
+!/THIRD_PARTY_NOTICES.md
+!/docs/
+/docs/*
+!/docs/install.md
+!/docs/usage.md
+!/.github/
+/.github/*
+!/.github/ISSUE_TEMPLATE/
+/.github/ISSUE_TEMPLATE/*
+!/.github/ISSUE_TEMPLATE/bug.yml
+!/licenses/
+/licenses/*
+!/licenses/*.txt
