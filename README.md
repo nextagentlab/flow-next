@@ -4,7 +4,7 @@
 
 Workflow Next 是一款面向 AI 编程助手的轻量、本地优先的开发工作流工具。它把需求、改动范围、评审结论和测试结果放回 Git 项目里。即使你同时维护前端、后端和多个服务，换一个会话也能知道哪些事已经做完、哪些还需要你决定。
 
-> **[v0.1.0-preview.1](https://github.com/autoseekai/workflow-next-releases/releases/tag/v0.1.0-preview.1) · 文档预览版**
+> **[v0.1.0-preview.1](https://github.com/nextagentlab/flow-next/releases/tag/v0.1.0-preview.1) · 文档预览版**
 > 本版只提供使用说明和示例，**不含可执行程序或引擎源码**。GitHub 的 Source code 下载项是本文档仓库的快照。下面的命令供了解使用方式，需取得后续二进制发行包才能运行。
 
 [一个人如何使用](#一个人如何使用) · [完整示例](docs/usage.md) · [安装与升级](docs/install.md) · [更新日志](CHANGELOG.md) · [安全反馈](SECURITY.md)
@@ -73,4 +73,4 @@ wf=.governance/bin/workflow-next
 
 Workflow Next 计划面向个人、团队和企业免费提供，包括商业项目。引擎闭源，正式许可条款及第三方声明将在二进制首发时提供。
 
-欢迎通过 [Issues](https://github.com/autoseekai/workflow-next-releases/issues) 分享使用场景和建议。请使用虚构示例，勿上传私有代码、凭据、原始会话或项目账本。
+欢迎通过 [Issues](https://github.com/nextagentlab/flow-next/issues) 分享使用场景和建议。请使用虚构示例，勿上传私有代码、凭据、原始会话或项目账本。

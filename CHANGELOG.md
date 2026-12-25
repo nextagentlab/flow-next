@@ -1,6 +1,6 @@
 # 更新日志
 
-## [v0.1.0-preview.1](https://github.com/autoseekai/workflow-next-releases/releases/tag/v0.1.0-preview.1) · 2026-12-24
+## [v0.1.0-preview.1](https://github.com/nextagentlab/flow-next/releases/tag/v0.1.0-preview.1) · 2026-12-24
 
 首个公开文档预览版，仅含文档和示例，不含可执行程序或引擎源码。
 

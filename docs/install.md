@@ -4,7 +4,7 @@
 
 ## 1. 获取可信发行包
 
-从 [Releases](https://github.com/autoseekai/workflow-next-releases/releases) 选择带二进制附件的版本，下载发行压缩包和对应的 `.sha256` 文件到一个空目录。核对发布者、版本和发布说明中的 **Engine revision**。如提供签名，先按发布说明验证签名。摘要本身不能证明发布者身份。
+从 [Releases](https://github.com/nextagentlab/flow-next/releases) 选择带二进制附件的版本，下载发行压缩包和对应的 `.sha256` 文件到一个空目录。核对发布者、版本和发布说明中的 **Engine revision**。如提供签名，先按发布说明验证签名。摘要本身不能证明发布者身份。
 
 以下命令使用 Bash。在同一个终端中执行。将示例版本改为下载的版本，按提示输入发布说明中的 40 位引擎提交号，不能使用公开文档仓的 Git 提交号。
 
