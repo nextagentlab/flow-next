@@ -1,42 +1,38 @@
-# 安装、检查和升级
+# 安装 Flow Next
 
-> **文档预览** · v0.1.0-preview.1 不含程序。以下示例适用于后续二进制发行版，请勿将本版文档归档当作安装包。
+本页适用于 **v0.1.0-beta.1 · Linux x86-64**。需要 Bash、Git、curl、tar 和 sha256sum。无需安装 Go。暂不提供 macOS、Windows 或其他架构的程序。
 
-## 1. 获取可信发行包
+## 1. 下载和验证
 
-从 [Releases](https://github.com/nextagentlab/flow-next/releases) 选择带二进制附件的版本，下载发行压缩包和对应的 `.sha256` 文件到一个空目录。核对发布者、版本和发布说明中的 **Engine revision**。如提供签名，先按发布说明验证签名。摘要本身不能证明发布者身份。
-
-以下命令使用 Bash。在同一个终端中执行。逐条执行命令，按所选版本的发布说明填写压缩包名、解压目录、本平台程序名和 40 位引擎提交号。引擎提交号与公开文档仓的提交号不同。
+从 [GitHub Release](https://github.com/nextagentlab/flow-next/releases/tag/v0.1.0-beta.1) 取得对应版本。GitHub 自动提供的 Source code 归档仅含公开文档。以下各段在同一个 Bash 终端运行。先核对发布者和版本，再执行命令。
 
 ```bash
 set -euo pipefail
-read -r -p 'Archive name: ' archive
-read -r -p 'Extracted directory: ' directory
-read -r -p 'Executable name for your platform: ' executable
-read -r -p 'Engine revision: ' expected
-[[ "$expected" =~ ^[0-9a-f]{40}$ ]]
-check_sums() {
-  if command -v sha256sum >/dev/null; then sha256sum -c "$1"; else shasum -a 256 -c "$1"; fi
-}
-check_sums "$archive.sha256"
-tar -xzf "$archive"
-cd -- "$directory"
-check_sums SHA256SUMS
+[[ "$(uname -s)-$(uname -m)" == Linux-x86_64 ]] || { echo "Requires Linux x86-64"; exit 1; }
+version=v0.1.0-beta.1
+name="flow-next-$version-linux-amd64"
+url="https://github.com/nextagentlab/flow-next/releases/download/$version"
+download=$(mktemp -d)
+cd "$download"
+curl -fL -O "$url/$name.tar.gz"
+curl -fL -O "$url/$name.tar.gz.sha256"
+printf '%s  %s\n' cf230486b45d3794ef983418c3c8df0867e6d6e05fa97601a81108f614b57ccf "$name.tar.gz" | sha256sum -c -
+sha256sum -c "$name.tar.gz.sha256"
+tar -xzf "$name.tar.gz"
+cd "$name"
+sha256sum -c SHA256SUMS
+expected=fd75266c07f5c946526f3e3dc97f22d64a5052dd
 test "$(cat source-revision)" = "$expected"
-cli="$PWD/$executable"
-test -f "$cli"
-chmod +x "$cli"
-info=$("$cli" provenance)
-printf '%s\n' "$info"
-grep -Fx "revision=$expected" <<<"$info"
-grep -Fx 'dirty=false' <<<"$info"
+cli="$PWD/flow-next"
+"$cli" version
+"$cli" provenance
 ```
 
-出现错误立即停止。保留 SHA256SUMS、source-revision 和校验清单中列出的全部文件。若 macOS 阻止运行，请确认下载来源及签名状态，联系维护者，不要关闭系统安全保护。
+应显示 Flow Next v0.1.0-beta.1，revision 与上面的 expected 完全相同，dirty=false。出现错误立即停止。SHA-256 可检测下载差异，本版未附独立签名。保留同目录中的程序、SHA256SUMS 和 source-revision。
 
-## 2. 首次安装
+## 2. 安装到已有 Git 项目
 
-目标必须是已有 Git 仓库的根目录。先确认可恢复当前工作区，暂停并发写入。把路径和项目标识改成实际值。
+先备份项目并暂停并发写入。将路径和项目标识替换成自己的值。在有空格或中文的目录中也请使用简单的英文仓库标识。
 
 ```bash
 project="/path/to/example-app"
@@ -44,49 +40,36 @@ git -C "$project" remote get-url origin
 "$cli" install --project "$project" --repo-name example-app --expect-revision "$expected"
 ```
 
-确认预览的路径与范围后执行：
+确认预览的路径和范围后执行：
 
 ```bash
 "$cli" install --project "$project" --repo-name example-app --expect-revision "$expected" --apply
 "$cli" doctor --project "$project"
 git -C "$project" status --short
+cd "$project"
+.flow-next/bin/flow-next status
 ```
 
-若远程名不是 origin，给两条 install 命令都加上 `--remote 实际名称`。自定义目录用 `--governance 目录名`，以后项目模式的检查、升级也要传同一个名称。
+若使用其他远程，请给两条安装命令加上 `--remote 实际名称`。Git 未跟踪提醒用于提示备份，不代表安装失败。实际成功输出包括 `deployment: SUCCESS`。
 
-默认安装位置与影响：
+## 3. 项目里有什么变化
 
-- 项目根的 AGENTS.md 增加受管段，已有 CLAUDE.md 会加入引导。保留受管段外的项目说明。
-- 项目根的 `.agents/skills/` 下会安装 Flow Next 的轻量入口。
-- `.governance/` 保存 CLI、版本、项目清单、规则和治理记录。首次使用前补充 PROJECT.md、CONTEXT.md、workflow/risk-policy.md。
-- 根据项目权限决定哪些文档和配置应纳入 Git。治理数据可能包含内部信息，请单独备份，不要直接推送到公共仓库。
+- 项目根 AGENTS.md 加入工作流入口，已有 CLAUDE.md 增加引导。
+- 写入轻量 Skill 入口 `.agents/skills/flow-next/SKILL.md`。
+- 默认的 `.flow-next/` 目录保存可执行程序、版本记录、方法资料和项目数据。安装后请补充 PROJECT.md、CONTEXT.md、workflow/risk-policy.md 中的项目约束。
+- 本地项目数据可能包含敏感内容。提交前检查 Git 变更，按项目权限备份配置、历史和治理证据，勿直接上传整个目录。
+- 查看[第一个任务](usage.md)，或在项目根运行 `.flow-next/bin/flow-next howto`。
 
-## 3. 已安装项目升级
+## 4. 升级和恢复
 
-重新完成第 1 步，用**新包里的程序**运行升级。不要对已有治理目录重新 install。先保存旧发布包和治理数据备份，成功升级后本地旧包可能被清理。
+仅对已有 Flow Next 项目使用 upgrade。先保存旧包及治理数据备份，再对**新发行包**重复第 1 步，用该版本说明里的新 expected 和新 cli 运行：
 
 ```bash
-project="/path/to/example-app"
 "$cli" upgrade --project "$project" --expect-revision "$expected"
-# 核对预览后再执行
+# 确认预览后
 "$cli" upgrade --project "$project" --expect-revision "$expected" --apply
 "$cli" doctor --project "$project"
-(cd "$project" && read -r -p 'Installed CLI path from AGENTS.md: ' installed && "$installed" provenance)
+"$project/.flow-next/bin/flow-next" provenance
 ```
 
-已有独立治理仓时改用下列命令。此模式只更新指定治理根。
-
-```bash
-root="/path/to/governance-repo"
-"$cli" upgrade --root "$root" --expect-revision "$expected"
-"$cli" upgrade --root "$root" --expect-revision "$expected" --apply
-"$cli" doctor --root "$root"
-```
-
-## 4. 核验和恢复
-
-- 检查实际程序的 revision、dirty=false、doctor 结果和最新的 `bin/deployments/*.json`。doctor 的 Git 跟踪警告需要核对备份。
-- 发布包校验失败时重新下载完整附件，不要手改摘要。工作流中断后先用 status、next 核对既有状态。
-- 升级校验失败时安装器尝试恢复。若提示恢复不完整，停止写入，保留报错与恢复目录。
-- 换机先恢复项目配置、说明、规则和治理数据，再执行 upgrade。Git 不保存的空目录可补建，丢失的任务、审批和证据无法自动重建。
-- 版本回退前在隔离副本验证旧版本能读取现有数据。不要直接删除治理目录或把旧程序覆盖到工作中的项目。
+若安装时使用 `--governance`，检查和升级时也要指定相同目录名。成功后旧包会被清理。升级失败时核对恢复提示，恢复不完整请停止写入并保留现场。不要手工覆盖程序、修改校验和或直接删除工作流目录。

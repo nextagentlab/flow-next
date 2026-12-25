@@ -4,8 +4,7 @@
 
 Flow Next 是一款本地优先的轻量开发工作流工具。它把需求、改动范围、评审结论和测试结果记录在 Git 项目中。即使你一个人维护前端、后端和多个服务，换个 AI 助手也能接着做。
 
-> **[v0.1.0-preview.1](https://github.com/nextagentlab/flow-next/releases/tag/v0.1.0-preview.1) · 文档预览版**
-> 本版只提供使用说明和示例，**不含可执行程序或引擎源码**。GitHub 的 Source code 下载项是本文档仓库的快照。下面的命令供了解使用方式，需取得后续二进制发行包才能运行。
+**[下载 Linux x86-64 Beta](https://github.com/nextagentlab/flow-next/releases/tag/v0.1.0-beta.1)** · [校验与安装](docs/install.md) · [免费许可](LICENSE.txt)
 
 [一个人如何使用](#一个人如何使用) · [完整示例](docs/usage.md) · [安装与升级](docs/install.md) · [更新日志](CHANGELOG.md) · [安全反馈](SECURITY.md)
 
@@ -41,24 +40,20 @@ Flow Next 是一款本地优先的轻量开发工作流工具。它把需求、�
 
 ## 命令行速览
 
-取得正式发行包后，先按[安装指南](docs/install.md)完成校验。在目标 Git 仓库根目录执行以下命令，`$cli` 指向已核验的发布程序。
+按[安装指南](docs/install.md)下载并校验程序，在目标 Git 项目中完成安装。之后直接在项目根目录使用：
 
 ```bash
-"$cli" install --project .             # 先预览文件变更
-"$cli" install --project . --apply     # 确认后安装
-"$cli" doctor --project .              # 检查安装
+wf=.flow-next/bin/flow-next
+"$wf" version
+"$wf" doctor
+"$wf" status
+# 将 42 换成你的任务编号
+"$wf" status 42
+"$wf" next 42 --json
+"$wf" status 42 --details
 ```
 
-在同一终端继续使用已核验的 `$cli`。下次打开项目时，可从 `AGENTS.md` 找到本地安装的程序路径。
-
-```bash
-"$cli" status                  # 项目概况
-"$cli" status 42               # 任务进度
-"$cli" next 42 --json          # 下一步与等待原因
-"$cli" status 42 --details     # 详细记录和验证依据
-```
-
-`next` 只读。自动模式下，`advance 42` 可以推进已授权的本地步骤，遇到缺少输入、独立评审或人工确认时停止。查看[如何创建第一个任务及理解退出码](docs/usage.md)。
+`next` 只读，退出码 3 表示需要输入或授权。自动模式可以使用 `advance 42` 推进已授权的本地步骤。详见[创建任务与接手示例](docs/usage.md)。
 
 ## 适合什么项目
 
@@ -68,8 +63,8 @@ Flow Next 是一款本地优先的轻量开发工作流工具。它把需求、�
 
 ## 运行与许可
 
-计划支持 macOS Apple Silicon 和 Linux x86-64。使用预编译程序无需 Go、额外数据库或常驻服务。AI 助手的费用、网络访问和数据处理由具体工具及其配置决定。
+首个 Beta 仅提供 Linux x86-64 版本。使用预编译程序无需 Go、额外数据库或常驻服务。AI 助手的费用、网络访问和数据处理由具体工具及其配置决定。
 
-Flow Next 计划面向个人、团队和企业免费提供，包括商业项目。引擎闭源，正式许可条款及第三方声明将在二进制首发时提供。
+Flow Next 面向个人、团队和企业免费提供，包括商业项目。引擎闭源，允许内部复制，软件本体对外再分发须另行授权。详见[许可协议](LICENSE.txt)和[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 欢迎通过 [Issues](https://github.com/nextagentlab/flow-next/issues) 分享使用场景和建议。请使用虚构示例，勿上传私有代码、凭据、原始会话或项目账本。

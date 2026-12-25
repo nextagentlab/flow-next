@@ -1,5 +1,13 @@
 # 更新日志
 
+## [v0.1.0-beta.1](https://github.com/nextagentlab/flow-next/releases/tag/v0.1.0-beta.1) · 2026-12-25
+
+首个 Linux x86-64 二进制测试版。
+
+- 提供项目安装、完整性检查、任务推进及升级恢复。
+- 支持通过任务编号和 JSON 查询交接工作，记录认领、评审及验证结果。
+- 增加二进制免费使用许可、第三方声明和下载校验方法。
+
 ## [v0.1.0-preview.1](https://github.com/nextagentlab/flow-next/releases/tag/v0.1.0-preview.1) · 2026-12-24
 
 首个公开文档预览版，仅含文档和示例，不含可执行程序或引擎源码。

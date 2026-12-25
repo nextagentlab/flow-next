@@ -1,6 +1,5 @@
 # 从一个需求开始
 
-> **文档预览** · v0.1.0-preview.1 不含程序。以下示例适用于后续二进制发行版，请勿将本版文档归档当作安装包。
 
 ## 用自然语言交办
 
@@ -16,17 +15,18 @@
 
 ## CLI 示例
 
-沿用[安装指南](install.md)中已核验的 `$cli` 绝对路径，或将 `cli` 设为项目 `AGENTS.md` 中所列程序的绝对路径。以下为虚构的 example-app 项目。假定项目已安装、存在 main 分支，且已选定 main 为本次集成基线。使用真实仓库标识和操作者。创建任务会写入项目治理记录。
+先按[安装指南](install.md)完成安装。以下为虚构的 example-app 项目。假定项目已安装、存在 main 分支，且已选定 main 为本次集成基线。使用真实仓库标识和操作者。创建任务会写入项目治理记录。
 
 ```bash
-cd /path/to/example-app/.governance
+cd /path/to/example-app/.flow-next
+cli="$PWD/bin/flow-next"
 "$cli" status
 "$cli" task new --title "清空筛选" --repo example-app --risk medium \
   --goal "恢复默认筛选并保留排序" --non-goal "修改排序接口" \
   --entry src/filters.ts --integration-branch main --by developer --json
 ```
 
-使用返回的实际任务编号代替下面的 1。数字 1 与 TASK-0001 等价。
+使用返回的实际任务编号代替下面的 1。可使用数字简写或返回的完整任务编号。
 
 ```bash
 "$cli" status 1
