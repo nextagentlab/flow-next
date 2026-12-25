@@ -6,12 +6,13 @@
 
 从 [Releases](https://github.com/nextagentlab/flow-next/releases) 选择带二进制附件的版本，下载发行压缩包和对应的 `.sha256` 文件到一个空目录。核对发布者、版本和发布说明中的 **Engine revision**。如提供签名，先按发布说明验证签名。摘要本身不能证明发布者身份。
 
-以下命令使用 Bash。在同一个终端中执行。将示例版本改为下载的版本，按提示输入发布说明中的 40 位引擎提交号，不能使用公开文档仓的 Git 提交号。
+以下命令使用 Bash。在同一个终端中执行。逐条执行命令，按所选版本的发布说明填写压缩包名、解压目录、本平台程序名和 40 位引擎提交号。引擎提交号与公开文档仓的提交号不同。
 
 ```bash
 set -euo pipefail
-version=v0.1.0
-archive="workflow-next-$version.tar.gz"
+read -r -p 'Archive name: ' archive
+read -r -p 'Extracted directory: ' directory
+read -r -p 'Executable name for your platform: ' executable
 read -r -p 'Engine revision: ' expected
 [[ "$expected" =~ ^[0-9a-f]{40}$ ]]
 check_sums() {
@@ -19,14 +20,11 @@ check_sums() {
 }
 check_sums "$archive.sha256"
 tar -xzf "$archive"
-cd "workflow-next-$version"
+cd -- "$directory"
 check_sums SHA256SUMS
 test "$(cat source-revision)" = "$expected"
-case "$(uname -s)-$(uname -m)" in
-  Darwin-arm64) cli="$PWD/workflow-next-darwin-arm64" ;;
-  Linux-x86_64) cli="$PWD/workflow-next-linux-amd64" ;;
-  *) echo '当前系统没有对应的发布程序' >&2; exit 1 ;;
-esac
+cli="$PWD/$executable"
+test -f "$cli"
 chmod +x "$cli"
 info=$("$cli" provenance)
 printf '%s\n' "$info"
@@ -34,7 +32,7 @@ grep -Fx "revision=$expected" <<<"$info"
 grep -Fx 'dirty=false' <<<"$info"
 ```
 
-出现错误立即停止。保留解压目录中的两个程序、SHA256SUMS 和 source-revision。若 macOS 阻止运行，请确认下载来源及签名状态，联系维护者，不要关闭系统安全保护。
+出现错误立即停止。保留 SHA256SUMS、source-revision 和校验清单中列出的全部文件。若 macOS 阻止运行，请确认下载来源及签名状态，联系维护者，不要关闭系统安全保护。
 
 ## 2. 首次安装
 
@@ -59,7 +57,7 @@ git -C "$project" status --short
 默认安装位置与影响：
 
 - 项目根的 AGENTS.md 增加受管段，已有 CLAUDE.md 会加入引导。保留受管段外的项目说明。
-- 项目根安装轻量入口 `.agents/skills/workflow-next/SKILL.md`。
+- 项目根的 `.agents/skills/` 下会安装 Flow Next 的轻量入口。
 - `.governance/` 保存 CLI、版本、项目清单、规则和治理记录。首次使用前补充 PROJECT.md、CONTEXT.md、workflow/risk-policy.md。
 - 根据项目权限决定哪些文档和配置应纳入 Git。治理数据可能包含内部信息，请单独备份，不要直接推送到公共仓库。
 
@@ -73,7 +71,7 @@ project="/path/to/example-app"
 # 核对预览后再执行
 "$cli" upgrade --project "$project" --expect-revision "$expected" --apply
 "$cli" doctor --project "$project"
-"$project/.governance/bin/workflow-next" provenance
+(cd "$project" && read -r -p 'Installed CLI path from AGENTS.md: ' installed && "$installed" provenance)
 ```
 
 已有独立治理仓时改用下列命令。此模式只更新指定治理根。

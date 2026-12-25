@@ -8,7 +8,7 @@
 
 | 场景 | 可以这样说 |
 |---|---|
-| 分析 | 按 Workflow Next 定位导出结果缺行的原因，只读分析，不修改文件。 |
+| 分析 | 用 Flow Next 定位导出结果缺行的原因，只读分析，不修改文件。 |
 | 方案 | 创建任务，先说明范围、风险和验收条件，停在方案确认。 |
 | 实施 | 按我批准的方案推进任务 42，遇到需要我授权的步骤停下。 |
 | 接手 | 继续任务 42，复用已有记录，先核对认领和当前提交。 |
@@ -16,13 +16,12 @@
 
 ## CLI 示例
 
-以下为虚构的 example-app 项目。假定项目已安装、存在 main 分支，且已选定 main 为本次集成基线。使用真实仓库标识和操作者。创建任务会写入项目治理记录。
+沿用[安装指南](install.md)中已核验的 `$cli` 绝对路径，或将 `cli` 设为项目 `AGENTS.md` 中所列程序的绝对路径。以下为虚构的 example-app 项目。假定项目已安装、存在 main 分支，且已选定 main 为本次集成基线。使用真实仓库标识和操作者。创建任务会写入项目治理记录。
 
 ```bash
 cd /path/to/example-app/.governance
-wf="$PWD/bin/workflow-next"
-"$wf" status
-"$wf" task new --title "清空筛选" --repo example-app --risk medium \
+"$cli" status
+"$cli" task new --title "清空筛选" --repo example-app --risk medium \
   --goal "恢复默认筛选并保留排序" --non-goal "修改排序接口" \
   --entry src/filters.ts --integration-branch main --by developer --json
 ```
@@ -30,9 +29,9 @@ wf="$PWD/bin/workflow-next"
 使用返回的实际任务编号代替下面的 1。数字 1 与 TASK-0001 等价。
 
 ```bash
-"$wf" status 1
-"$wf" status 1 --details
-"$wf" next 1 --json
+"$cli" status 1
+"$cli" status 1 --details
+"$cli" next 1 --json
 ```
 
 身份缺失时让宿主传入真实的 `--tool`、`--session`，必要时再提供 `--model`。不要虚构会话或借用别人的身份。接手任务时先确认所有权和授权范围。
@@ -55,4 +54,4 @@ wf="$PWD/bin/workflow-next"
 4. 需要独立评审时，使用支持独立子会话的宿主。材料不足时请原席补证，登记失败先恢复，避免重复派发。
 5. 自动模式可以用 `advance 1 --json` 继续已授权的登记。它不代替人工验收，不自动完成 Git 合并或对外发布。
 
-完整参数见 `bin/workflow-next howto`、`bin/workflow-next next --help` 和相应子命令的 `--help`。不具备独立评审能力时应报告未完成。
+完整参数见 `"$cli" howto`、`"$cli" next --help` 和相应子命令的 `--help`。不具备独立评审能力时应报告未完成。

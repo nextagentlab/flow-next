@@ -1,8 +1,8 @@
-# Workflow Next
+# Flow Next
 
 **一个人开发大项目，也能随时接着上次的进度往下做。**
 
-Workflow Next 是一款面向 AI 编程助手的轻量、本地优先的开发工作流工具。它把需求、改动范围、评审结论和测试结果放回 Git 项目里。即使你同时维护前端、后端和多个服务，换一个会话也能知道哪些事已经做完、哪些还需要你决定。
+Flow Next 是一款本地优先的轻量开发工作流工具。它把需求、改动范围、评审结论和测试结果记录在 Git 项目中。即使你一个人维护前端、后端和多个服务，换个 AI 助手也能接着做。
 
 > **[v0.1.0-preview.1](https://github.com/nextagentlab/flow-next/releases/tag/v0.1.0-preview.1) · 文档预览版**
 > 本版只提供使用说明和示例，**不含可执行程序或引擎源码**。GitHub 的 Source code 下载项是本文档仓库的快照。下面的命令供了解使用方式，需取得后续二进制发行包才能运行。
@@ -17,7 +17,7 @@ Workflow Next 是一款面向 AI 编程助手的轻量、本地优先的开发�
 
 在已接入的项目里，对能运行本地命令的编程助手说：
 
-> 用 Workflow Next 创建任务。给订单列表增加“清空筛选”，保留当前排序，不改导出接口。先核对现有逻辑，给出方案和验收方法，等我确认后再写代码。
+> 用 Flow Next 创建任务。给订单列表增加“清空筛选”，保留当前排序，不改导出接口。先核对现有逻辑，给出方案和验收方法，等我确认后再写代码。
 
 助手记录任务并返回编号。下文假设编号是 `42`。
 
@@ -46,17 +46,16 @@ Workflow Next 是一款面向 AI 编程助手的轻量、本地优先的开发�
 ```bash
 "$cli" install --project .             # 先预览文件变更
 "$cli" install --project . --apply     # 确认后安装
-.governance/bin/workflow-next doctor  # 检查安装
+"$cli" doctor --project .              # 检查安装
 ```
 
-安装后从项目根目录查看任务：
+在同一终端继续使用已核验的 `$cli`。下次打开项目时，可从 `AGENTS.md` 找到本地安装的程序路径。
 
 ```bash
-wf=.governance/bin/workflow-next
-"$wf" status                  # 项目概况
-"$wf" status 42               # 任务进度
-"$wf" next 42 --json          # 下一步与等待原因
-"$wf" status 42 --details     # 详细记录和验证依据
+"$cli" status                  # 项目概况
+"$cli" status 42               # 任务进度
+"$cli" next 42 --json          # 下一步与等待原因
+"$cli" status 42 --details     # 详细记录和验证依据
 ```
 
 `next` 只读。自动模式下，`advance 42` 可以推进已授权的本地步骤，遇到缺少输入、独立评审或人工确认时停止。查看[如何创建第一个任务及理解退出码](docs/usage.md)。
@@ -71,6 +70,6 @@ wf=.governance/bin/workflow-next
 
 计划支持 macOS Apple Silicon 和 Linux x86-64。使用预编译程序无需 Go、额外数据库或常驻服务。AI 助手的费用、网络访问和数据处理由具体工具及其配置决定。
 
-Workflow Next 计划面向个人、团队和企业免费提供，包括商业项目。引擎闭源，正式许可条款及第三方声明将在二进制首发时提供。
+Flow Next 计划面向个人、团队和企业免费提供，包括商业项目。引擎闭源，正式许可条款及第三方声明将在二进制首发时提供。
 
 欢迎通过 [Issues](https://github.com/nextagentlab/flow-next/issues) 分享使用场景和建议。请使用虚构示例，勿上传私有代码、凭据、原始会话或项目账本。
